@@ -1,6 +1,6 @@
 Package: com.muse.appfilter
 Name: App Filter
-Version: 1.0.14
+Version: 1.0
 Architecture: iphoneos-arm64e
 Maintainer: Sherif
 Author: Sherif
@@ -20,12 +20,11 @@ Description: Sort your apps into the folders you already use.
  فين، وانت تأكد أو تعدل في خطة. ولما تدوس «نفّذ»، رفيقه FilterBridge
  اللي جاي معاه في نفس الباكدج بينفذ الخطة جوه SpringBoard بعد نسخة
  احتياطية من ترتيب شاشتك.
-Filename: debs/com.muse.appfilter_1.0.14_iphoneos-arm64e.deb
-Size: 187248
-MD5sum: c8aa1c454d4a26d993306df6ef15631e
-SHA1: e53cfb371540bdae9b67327f6f3c54187192193e
-SHA256: c19d44a875b2778f166a1dac5591bffc8f0ded13e6672799c4d5160c29c6fc5d
+Filename: debs/com.muse.appfilter_1.0_iphoneos-arm64e.deb
+Size: 187648
+MD5sum: 8226038f19de0cc480d390ed7776db78
+SHA1: 446b56e3fdd6e86cf6e20177ee0b8d2ceced8564
+SHA256: 963037812c2882b9f8ebc1cfd5d0b74e8d335faccb907263686f14a297bfca53
 Depiction: https://sherifa7med.github.io/samurai/depictions/com.muse.appfilter.json
 SileoDepiction: https://sherifa7med.github.io/samurai/depictions/com.muse.appfilter.json
 Icon: https://sherifa7med.github.io/samurai/appfilter-icon.png
-

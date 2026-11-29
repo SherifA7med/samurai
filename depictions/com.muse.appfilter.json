@@ -71,7 +71,7 @@
         {
           "class": "DepictionLabelView",
           "fontSize": 13,
-          "text": "Version 1.0.14 · rootless · iphoneos-arm64e · App + FilterBridge in one package",
+          "text": "Version 1.0 · rootless · iphoneos-arm64e · App + FilterBridge in one package",
           "textColor": "#9FB3B8"
         }
       ]
@@ -82,7 +82,7 @@
       "views": [
         {
           "class": "DepictionMarkdownView",
-          "markdown": "## 1.0.14 — first release\n\n- **Delete through the plan** — long-press adds an app to the plan as a delete; before anything runs, a final confirmation names every app that will be deleted.\n- **Retry for failures** — a failed run offers a one-tap retry of just the entries that failed.\n- **Undo the last run** — put your home-screen layout back exactly as it was, from the backup taken before the run.\n- **Learns from your corrections** — change a suggestion once and App Filter remembers your pick for next time.\n- **Tap to open** — tap any row to launch the app.\n- Suggestions from store genre + keywords, an editable plan with a review sheet, a layout backup before executing, and verified moves — all in from day one."
+          "markdown": "## 1.0 — first release\n\n- **Delete through the plan** — long-press adds an app to the plan as a delete; before anything runs, a final confirmation names every app that will be deleted.\n- **Retry for failures** — a failed run offers a one-tap retry of just the entries that failed.\n- **Undo the last run** — put your home-screen layout back exactly as it was, from the backup taken before the run.\n- **Learns from your corrections** — change a suggestion once and App Filter remembers your pick for next time.\n- **Tap to open** — tap any row to launch the app.\n- **Sherif Samurai** — the author’s credit line sits at the bottom of the list.\n- Suggestions from store genre + keywords, an editable plan with a review sheet, a layout backup before executing, and verified moves — all in from day one."
         },
         {
           "class": "DepictionLabelView",
