@@ -1,4 +1,5 @@
 {
+  "class": "DepictionTabView",
   "backgroundColor": "#0B1316",
   "headerImage": "",
   "minVersion": "0.1",
