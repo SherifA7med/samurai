@@ -1,0 +1,96 @@
+{
+  "backgroundColor": "#0B1316",
+  "headerImage": "",
+  "minVersion": "0.1",
+  "tabs": [
+    {
+      "class": "DepictionStackView",
+      "tabname": "Details",
+      "views": [
+        {
+          "class": "DepictionHeaderView",
+          "title": "App Filter"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "subtitle": "فرّز تطبيقاتك في فولدراتك اللي بتستخدمها أصلًا — اقتراحات انت تأكدها، وخطة انت تتحكم فيها، ونقل بيتم التحقق منه.",
+          "title": "File your apps into the folders you already use — suggestions you confirm, a plan you control, moves that are verified."
+        },
+        {
+          "class": "DepictionScreenshotsView",
+          "itemCornerRadius": 14,
+          "itemSize": "{185, 400}",
+          "screenshots": [
+            {
+              "url": "https://sherifa7med.github.io/samurai/depictions/shots/shot1.png",
+              "fullSizeURL": "https://sherifa7med.github.io/samurai/depictions/shots/shot1.png",
+              "accessibilityText": "App Filter in Arabic — review queue"
+            },
+            {
+              "url": "https://sherifa7med.github.io/samurai/depictions/shots/shot2.png",
+              "fullSizeURL": "https://sherifa7med.github.io/samurai/depictions/shots/shot2.png",
+              "accessibilityText": "App Filter in English — review queue"
+            },
+            {
+              "url": "https://sherifa7med.github.io/samurai/depictions/shots/shot3.png",
+              "fullSizeURL": "https://sherifa7med.github.io/samurai/depictions/shots/shot3.png",
+              "accessibilityText": "Review before it runs — the Execute sheet"
+            },
+            {
+              "url": "https://sherifa7med.github.io/samurai/depictions/shots/shot4.png",
+              "fullSizeURL": "https://sherifa7med.github.io/samurai/depictions/shots/shot4.png",
+              "accessibilityText": "Execute sheet in Arabic — one-line rows with a Delete entry"
+            },
+            {
+              "url": "https://sherifa7med.github.io/samurai/depictions/shots/shot5.png",
+              "fullSizeURL": "https://sherifa7med.github.io/samurai/depictions/shots/shot5.png",
+              "accessibilityText": "Execution result — counts only, nothing extra"
+            },
+            {
+              "url": "https://sherifa7med.github.io/samurai/depictions/shots/shot6.png",
+              "fullSizeURL": "https://sherifa7med.github.io/samurai/depictions/shots/shot6.png",
+              "accessibilityText": "Execution result in Arabic"
+            }
+          ]
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "Dozens of apps sitting loose on your home screen, and filing them one by one takes forever. **App Filter** suggests the right folder for every unfiled app — from its App Store category and what the app actually does — and builds a plan out of your answers.\n\nNothing moves on its own. You confirm or change every suggestion, review the whole plan on one sheet, and only when you tap **Execute** does the included **FilterBridge** companion carry it out inside SpringBoard. Your icon layout is backed up before the first move, and every move is re-checked afterwards — only verified moves are reported as done.\n\nThe app and FilterBridge ship together in this one package. Nothing else is needed.\n\n**First release.** Works on rootless jailbreaks — Dopamine, including RootHide."
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "## Features\n\n- **Smart suggestions** — every unfiled app gets a folder suggestion from its store genre, plus name and keyword matching (Islamic, carrier/ISP and jailbreak apps are recognised too).\n- **Your real folders** — App Filter reads the folders actually on your home screen, so suggestions always land in folders that exist.\n- **Only real apps** — if it has no home-screen icon, it is not listed. No system services, no clutter.\n- **You're in control** — confirm, change or skip any suggestion. Filed apps leave the queue, and a folder filter shows only the apps headed where you pick.\n- **Review before it runs** — the Execute sheet lists the whole plan first; take anything out, then run it. Moved apps leave the plan on their own.\n- **Backup first** — your icon layout is backed up before any move, every time.\n- **Verified moves** — FilterBridge files apps with the icon model's own operations and re-reads the layout after each one.\n- **Delete through the plan** — long-press adds an app to the plan as a delete; it is only uninstalled when you execute, after a final confirmation naming every app to go.\n- **Tap to open** — tap any row to launch the app.\n- **Retry what failed** — if anything in a run fails, one tap retries just the failures.\n- **Undo the last run** — restore your home-screen layout from the backup taken before the last execute.\n- **Learns from your corrections** — folders you pick when you change a suggestion are remembered and suggested next time.\n- **Arabic + English** — the full interface in both languages, one tap to switch."
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionLabelView",
+          "fontSize": 13,
+          "text": "Version 1.0.14 · rootless · iphoneos-arm64e · App + FilterBridge in one package",
+          "textColor": "#9FB3B8"
+        }
+      ]
+    },
+    {
+      "class": "DepictionStackView",
+      "tabname": "Changelog",
+      "views": [
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "## 1.0.14 — first release\n\n- **Delete through the plan** — long-press adds an app to the plan as a delete; before anything runs, a final confirmation names every app that will be deleted.\n- **Retry for failures** — a failed run offers a one-tap retry of just the entries that failed.\n- **Undo the last run** — put your home-screen layout back exactly as it was, from the backup taken before the run.\n- **Learns from your corrections** — change a suggestion once and App Filter remembers your pick for next time.\n- **Tap to open** — tap any row to launch the app.\n- Suggestions from store genre + keywords, an editable plan with a review sheet, a layout backup before executing, and verified moves — all in from day one."
+        },
+        {
+          "class": "DepictionLabelView",
+          "fontSize": 13,
+          "text": "29 November 2026",
+          "textColor": "#9FB3B8"
+        }
+      ]
+    }
+  ],
+  "tintColor": "#E3A72F"
+}

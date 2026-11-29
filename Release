@@ -1,0 +1,18 @@
+Origin: Samurai
+Label: Samurai
+Suite: stable
+Version: 1.0
+Codename: samurai
+Date: Sun, 29 Nov 2026 10:27:10 GMT
+Architectures: iphoneos-arm64e
+Components: main
+Description: Sherif's jailbreak tools
+MD5Sum:
+ 81838b52ec70b39624b028f1da246e8c             1433 Packages
+ c8186bb22d62740f0a6f811915bdb12d              879 Packages.gz
+SHA1:
+ 6e74e19302e00acb4d7a0b3b3e08bcc7b5019b1f             1433 Packages
+ 0fdc8526162c290a31c67591afa7974ebf522ba3              879 Packages.gz
+SHA256:
+ 91ed9adae43df54f55bc7610d1b55fa0743d5338a478a8b5be7715139dceaf8b             1433 Packages
+ cc48c89dabcea1eef6a4179b5b781b720d64924017ecf39d08335d1ae3301507              879 Packages.gz

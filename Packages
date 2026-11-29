@@ -1,0 +1,30 @@
+Package: com.muse.appfilter
+Name: App Filter
+Version: 1.0.14
+Architecture: iphoneos-arm64e
+Maintainer: Sherif
+Author: Sherif
+Section: Applications
+Depends: mobilesubstrate
+Conflicts: com.muse.filterbridge
+Replaces: com.muse.filterbridge
+Installed-Size: 608
+Description: Sort your apps into the folders you already use.
+ App Filter reads your real home-screen folders, suggests where each
+ unfiled app belongs, and lets you confirm or change every suggestion
+ into a plan. On Execute, the included FilterBridge companion carries
+ the plan out inside SpringBoard — after backing up your layout.
+ App and bridge ship in this one package; nothing else is needed.
+ .
+ فلتر التطبيقات: بيقرا فولدرات شاشتك الحقيقية وبيقترح كل أب تروح
+ فين، وانت تأكد أو تعدل في خطة. ولما تدوس «نفّذ»، رفيقه FilterBridge
+ اللي جاي معاه في نفس الباكدج بينفذ الخطة جوه SpringBoard بعد نسخة
+ احتياطية من ترتيب شاشتك.
+Filename: debs/com.muse.appfilter_1.0.14_iphoneos-arm64e.deb
+Size: 187248
+MD5sum: c8aa1c454d4a26d993306df6ef15631e
+SHA1: e53cfb371540bdae9b67327f6f3c54187192193e
+SHA256: c19d44a875b2778f166a1dac5591bffc8f0ded13e6672799c4d5160c29c6fc5d
+Depiction: https://sherifa7med.github.io/samurai/depictions/com.muse.appfilter.json
+Icon: https://sherifa7med.github.io/samurai/appfilter-icon.png
+
