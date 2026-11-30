@@ -1,90 +1,392 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Samurai — Sileo Repo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1316">
+<title>Samurai — Sherif's Sileo Source</title>
+<meta name="description" content="Samurai source: small, careful jailbreak tools by Sherif Samurai. App Organizer available now — Samurai Reborn coming soon.">
+<link rel="icon" href="assets/samurai-helmet.png">
+<link rel="apple-touch-icon" href="assets/samurai-helmet.png">
 <style>
-  :root { color-scheme: dark; }
+  :root {
+    color-scheme: dark;
+    --bg: #0B1316;
+    --panel: #141F23;
+    --panel-2: #18262B;
+    --line: #2A3B3F;
+    --gold: #E3A72F;
+    --gold-hi: #EFBA45;
+    --gold-lo: #C98F1B;
+    --ink: #E8EDEF;
+    --muted: #9FB3B8;
+    --faint: #63787D;
+    --radius: 20px;
+  }
   * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
   body {
-    margin: 0; padding: 40px 20px 56px;
-    background: #0B1316; color: #E8EDEF;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    text-align: center;
+    margin: 0;
+    background:
+      radial-gradient(720px 420px at 50% -120px, rgba(227,167,47,.14), rgba(227,167,47,0) 62%),
+      radial-gradient(900px 600px at 85% 110%, rgba(38,84,94,.20), rgba(38,84,94,0) 60%),
+      var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.55;
   }
-  .icon { width: 96px; height: 96px; border-radius: 22px; border: 1px solid #E3A72F55; }
-  h1 { color: #E3A72F; font-size: 34px; margin: 16px 0 6px; letter-spacing: .5px; }
-  .tagline { color: #9FB3B8; margin: 0 0 28px; font-size: 15px; }
-  .url {
-    display: inline-block; background: #162225; border: 1px solid #2A3B3F;
-    border-radius: 10px; padding: 8px 14px; font-family: ui-monospace, Menlo, monospace;
-    font-size: 13px; color: #E8EDEF; margin-bottom: 26px; word-break: break-all;
+  /* ---------- language switching ---------- */
+  [data-lang="en"] .l-ar, [data-lang="ar"] .l-en { display: none !important; }
+
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 18px 8px; }
+
+  /* ---------- top bar ---------- */
+  .topbar {
+    position: sticky; top: 0; z-index: 10;
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    background: rgba(11,19,22,.82);
+    border-bottom: 1px solid rgba(42,59,63,.7);
   }
-  .buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 44px; }
+  .topbar-in {
+    max-width: 880px; margin: 0 auto; padding: 10px 18px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .topbar img { width: 30px; height: 30px; border-radius: 8px; border: 1px solid rgba(227,167,47,.45); }
+  .topbar .name { font-weight: 700; letter-spacing: .4px; font-size: 16px; }
+  .topbar .spacer { flex: 1; }
+  .lang-toggle {
+    display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden;
+    background: #10191C;
+  }
+  .lang-toggle button {
+    appearance: none; border: 0; background: transparent; color: var(--muted);
+    font: inherit; font-size: 13px; font-weight: 600; padding: 6px 14px; cursor: pointer;
+  }
+  .lang-toggle button.on { background: var(--gold); color: #171106; }
+
+  /* ---------- hero ---------- */
+  .hero { text-align: center; padding: 44px 0 8px; }
+  .hero-icon {
+    width: 116px; height: 116px; border-radius: 28px;
+    border: 1px solid rgba(227,167,47,.55);
+    box-shadow: 0 0 0 6px rgba(227,167,47,.06), 0 18px 44px rgba(0,0,0,.5), 0 0 42px rgba(227,167,47,.16);
+    background: #0E0E10;
+  }
+  .hero h1 {
+    margin: 18px 0 4px; font-size: 40px; letter-spacing: 1.5px; color: var(--gold);
+    font-weight: 800;
+  }
+  .hero .byline { margin: 0 0 10px; color: var(--faint); font-size: 13px; letter-spacing: .3px; }
+  .hero .tagline { margin: 0 auto; max-width: 560px; font-size: 16.5px; color: var(--ink); }
+  .chips { margin-top: 16px; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  .chip {
+    font-size: 12px; font-weight: 600; color: var(--muted);
+    border: 1px solid var(--line); border-radius: 999px; padding: 4px 11px; background: rgba(20,31,35,.6);
+  }
+  .chip b { color: var(--gold); font-weight: 700; }
+
+  /* ---------- generic panel / buttons ---------- */
+  .panel {
+    background: linear-gradient(180deg, var(--panel-2), var(--panel));
+    border: 1px solid var(--line); border-radius: var(--radius);
+    box-shadow: 0 14px 34px rgba(0,0,0,.35);
+  }
   .btn {
-    display: inline-block; padding: 12px 22px; border-radius: 12px;
-    background: #E3A72F; color: #0B1316; font-weight: 700; text-decoration: none; font-size: 15px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 13px 24px; border-radius: 13px; font-size: 15px; font-weight: 700;
+    text-decoration: none; border: 1px solid transparent; cursor: pointer;
+    transition: transform .06s ease, filter .15s ease;
   }
-  .btn.secondary { background: transparent; color: #E3A72F; border: 1px solid #E3A72F; }
-  .showcase {
-    max-width: 640px; margin: 0 auto; text-align: left;
-    background: #162225; border: 1px solid #2A3B3F; border-radius: 16px;
-    padding: 20px; display: flex; gap: 20px; align-items: flex-start;
+  .btn:active { transform: scale(.985); }
+  .btn.gold { background: linear-gradient(180deg, var(--gold-hi), var(--gold-lo)); color: #171106; box-shadow: 0 8px 22px rgba(227,167,47,.25); }
+  .btn.gold:hover { filter: brightness(1.06); }
+  .btn.ghost { background: transparent; color: var(--gold); border-color: rgba(227,167,47,.55); }
+  .btn.ghost:hover { background: rgba(227,167,47,.08); }
+  .btn.sm { padding: 10px 18px; font-size: 14px; border-radius: 11px; }
+  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  h2.section {
+    margin: 38px 0 14px; font-size: 13px; letter-spacing: 2.2px; text-transform: uppercase;
+    color: var(--gold); display: flex; align-items: center; gap: 12px;
   }
-  .showcase .shot {
-    width: 168px; flex: none; border-radius: 14px; border: 1px solid #2A3B3F;
+  h2.section::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(227,167,47,.4), rgba(227,167,47,0)); }
+  h2.section .count {
+    letter-spacing: 0; text-transform: none; color: var(--faint); font-size: 12.5px; font-weight: 600;
   }
-  .showcase .head { display: flex; gap: 12px; align-items: center; margin-bottom: 8px; }
-  .showcase .head img { width: 52px; height: 52px; border-radius: 12px; }
-  .showcase h2 { margin: 0; font-size: 19px; color: #E8EDEF; }
-  .showcase .ver { color: #E3A72F; font-size: 12px; font-weight: 600; margin: 2px 0 0; }
-  .showcase .tag { color: #E8EDEF; font-size: 14.5px; line-height: 1.5; margin: 0 0 10px; }
-  .showcase ul { margin: 0 0 16px; padding-left: 18px; color: #9FB3B8; font-size: 13.5px; line-height: 1.65; }
-  .showcase .btn { padding: 10px 18px; font-size: 14px; }
-  @media (max-width: 560px) {
-    .showcase { flex-direction: column-reverse; align-items: center; text-align: center; }
-    .showcase .head { justify-content: center; }
-    .showcase ul { text-align: left; }
+
+  /* ---------- add-source panel ---------- */
+  .add { margin-top: 30px; padding: 22px; text-align: center; }
+  .add h2 { margin: 0 0 4px; font-size: 20px; }
+  .add .sub { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
+  .url-row {
+    display: flex; gap: 8px; align-items: stretch; max-width: 560px; margin: 0 auto 16px;
   }
-  footer { margin-top: 44px; color: #5F7378; font-size: 12.5px; }
+  .url-row code {
+    flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center;
+    background: #0D171A; border: 1px solid var(--line); border-radius: 11px;
+    padding: 10px 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12.5px; color: var(--ink); word-break: break-all; direction: ltr;
+  }
+  .copy-btn {
+    appearance: none; border: 1px solid rgba(227,167,47,.55); background: rgba(227,167,47,.1);
+    color: var(--gold); font: inherit; font-size: 13.5px; font-weight: 700;
+    border-radius: 11px; padding: 0 16px; cursor: pointer; white-space: nowrap;
+  }
+  .copy-btn.done { background: var(--gold); color: #171106; }
+  .add .btn-row { justify-content: center; }
+  .add .hint { margin: 14px auto 0; max-width: 520px; color: var(--faint); font-size: 13px; }
+
+  /* ---------- package cards ---------- */
+  .card { padding: 22px; margin-bottom: 18px; display: flex; gap: 22px; align-items: flex-start; }
+  .card-main { flex: 1; min-width: 0; }
+  .card-head { display: flex; gap: 14px; align-items: center; margin-bottom: 10px; }
+  .card-head img {
+    width: 60px; height: 60px; border-radius: 15px; flex: none;
+    border: 1px solid rgba(227,167,47,.35); background: #101013;
+  }
+  .card-head h3 { margin: 0; font-size: 20px; line-height: 1.25; }
+  .card-head .meta { margin: 2px 0 0; color: var(--gold); font-size: 12.5px; font-weight: 600; }
+  .badge {
+    margin-inline-start: auto; flex: none; font-size: 11.5px; font-weight: 700; letter-spacing: .3px;
+    padding: 5px 11px; border-radius: 999px; white-space: nowrap;
+  }
+  .badge.live { color: #0F1A0C; background: linear-gradient(180deg, #A8D95A, #7FB52F); }
+  .badge.soon { color: var(--gold); border: 1px solid rgba(227,167,47,.6); background: rgba(227,167,47,.08); }
+  .desc { margin: 0 0 12px; font-size: 15px; }
+  .feats { margin: 0 0 18px; padding-inline-start: 19px; color: var(--muted); font-size: 13.5px; line-height: 1.7; }
+  .feats li::marker { color: var(--gold); }
+  .card-shot {
+    width: 168px; flex: none; border-radius: 14px; border: 1px solid var(--line);
+    box-shadow: 0 10px 26px rgba(0,0,0,.4);
+  }
+  .soon-note { margin: 0; color: var(--faint); font-size: 13.5px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .soon-note a { color: var(--gold); font-weight: 600; text-decoration: none; }
+  .soon-note a:hover { text-decoration: underline; }
+
+  /* ---------- support ---------- */
+  .support { padding: 24px 22px; text-align: center; }
+  .support h2 { margin: 0 0 6px; font-size: 20px; }
+  .support p { margin: 0 auto 18px; max-width: 480px; color: var(--muted); font-size: 14.5px; }
+  .btn.tg { background: linear-gradient(180deg, #37AEE2, #1E8CC0); color: #fff; box-shadow: 0 8px 22px rgba(46,160,220,.25); }
+  .support .btn-row { justify-content: center; }
+
+  footer {
+    text-align: center; color: var(--faint); font-size: 12.5px;
+    padding: 30px 18px 40px; line-height: 1.8;
+  }
+  footer .credit { color: var(--muted); font-weight: 600; }
+  footer .credit b { color: var(--gold); }
+
+  @media (max-width: 620px) {
+    .hero { padding-top: 34px; }
+    .hero h1 { font-size: 34px; }
+    .card { flex-direction: column; padding: 19px; }
+    .card-shot { width: 150px; margin: 2px auto 0; }
+    .add, .support { padding: 19px; }
+    .btn { width: 100%; }
+    .btn-row { flex-direction: column; }
+    .url-row { flex-direction: column; }
+    .copy-btn { padding: 10px 16px; }
+    .card .btn { width: auto; }
+    .card .btn-row { flex-direction: row; }
+  }
+  @media (max-width: 620px) {
+    .card .btn-row { flex-direction: column; }
+    .card .btn { width: 100%; }
+  }
 </style>
 </head>
 <body>
-  <img class="icon" src="CydiaIcon.png" alt="Samurai repo icon">
-  <h1>Samurai</h1>
-  <p class="tagline">Sherif's jailbreak tools — أدوات جيلبريك من شريف</p>
 
-  <div><span class="url">https://sherifa7med.github.io/samurai/</span></div>
-
-  <div class="buttons">
-    <a class="btn" href="sileo://source/https://sherifa7med.github.io/samurai/">Add to Sileo</a>
-    <a class="btn secondary" href="zbra://sources/add/https://sherifa7med.github.io/samurai/">Add to Zebra</a>
-  </div>
-
-  <div class="showcase">
-    <img class="shot" src="depictions/shots/shot1.png" alt="App Organizer on a real device, in Arabic">
-    <div>
-      <div class="head">
-        <img src="appfilter-icon.png" alt="App Organizer icon">
-        <div>
-          <h2>App Organizer</h2>
-          <p class="ver">Version 1.0.8 · com.muse.appfilter</p>
-        </div>
-      </div>
-      <p class="tag">File your apps into the folders you already use — suggestions
-         you confirm, a plan you control, moves that are verified.<br>
-         فرّز تطبيقاتك في فولدراتك اللي بتستخدمها أصلًا — اقتراحات انت تأكدها، وخطة انت تتحكم فيها.</p>
-      <ul>
-        <li>Smart folder suggestions from store genre + keywords, aimed at your real folders</li>
-        <li>Review the whole plan before anything moves — your layout is backed up first</li>
-        <li>The included FilterBridge executes it in SpringBoard and verifies every move</li>
-        <li>First release · Works on rootless jailbreaks — Dopamine, including RootHide</li>
-      </ul>
-      <a class="btn" href="sileo://source/https://sherifa7med.github.io/samurai/">Add to Sileo</a>
+<header class="topbar">
+  <div class="topbar-in">
+    <img src="assets/samurai-helmet.png" alt="Samurai logo">
+    <span class="name">Samurai</span>
+    <span class="spacer"></span>
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <button type="button" id="btn-en" class="on" onclick="setLang('en')">EN</button>
+      <button type="button" id="btn-ar" onclick="setLang('ar')">عربي</button>
     </div>
   </div>
+</header>
 
-  <footer>Samurai repo · rootless (iphoneos-arm64e)</footer>
+<div class="wrap">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <img class="hero-icon" src="assets/samurai-helmet.png" alt="Samurai — gold helmet logo">
+    <h1>SAMURAI</h1>
+    <p class="byline">Sherif Samurai · Sileo source</p>
+    <p class="tagline l-en">Small, careful jailbreak tools — built by hand, tested on a real device, and free.</p>
+    <p class="tagline l-ar">أدوات جيلبريك صغيرة ومتقنة — مبنية يدويًا، ومجرّبة على جهاز حقيقي، ومجانية.</p>
+    <div class="chips">
+      <span class="chip"><b>Rootless</b></span>
+      <span class="chip">Dopamine · <b>RootHide</b></span>
+      <span class="chip">iOS 15 – 16</span>
+      <span class="chip">iphoneos-arm64e</span>
+    </div>
+  </section>
+
+  <!-- ================= ADD SOURCE ================= -->
+  <section class="panel add">
+    <h2 class="l-en">Add the source</h2>
+    <h2 class="l-ar">أضف السورس</h2>
+    <p class="sub l-en">One tap in Sileo — or copy the address and add it manually.</p>
+    <p class="sub l-ar">ضغطة واحدة في Sileo — أو انسخ العنوان وأضفه يدويًا.</p>
+    <div class="url-row">
+      <code id="repo-url">https://sherifa7med.github.io/samurai/</code>
+      <button type="button" class="copy-btn" id="copy-btn" onclick="copyUrl()">
+        <span class="l-en">Copy</span><span class="l-ar">نسخ</span>
+      </button>
+    </div>
+    <div class="btn-row">
+      <a class="btn gold" href="sileo://source/https://sherifa7med.github.io/samurai/">
+        <span class="l-en">Add to Sileo</span><span class="l-ar">أضف إلى Sileo</span>
+      </a>
+      <a class="btn ghost" href="zbra://sources/add/https://sherifa7med.github.io/samurai/">
+        <span class="l-en">Add to Zebra</span><span class="l-ar">أضف إلى Zebra</span>
+      </a>
+    </div>
+    <p class="hint l-en">For one-tap install, open this page in Safari on your jailbroken iPhone. If the button is blocked, paste the address in Sileo → Sources → Add.</p>
+    <p class="hint l-ar">للتثبيت بضغطة واحدة، افتح الصفحة دي في Safari على آيفونك اللي عليه جيلبريك. لو الزرار محجوب، الصق العنوان في Sileo من Sources ← Add.</p>
+  </section>
+
+  <!-- ================= PACKAGES ================= -->
+  <h2 class="section">
+    <span class="l-en">Packages</span><span class="l-ar">الحزم</span>
+    <span class="count">2</span>
+  </h2>
+
+  <!-- App Organizer -->
+  <article class="panel card">
+    <div class="card-main">
+      <div class="card-head">
+        <img src="assets/app-organizer-icon.png" alt="App Organizer icon">
+        <div>
+          <h3>App Organizer</h3>
+          <p class="meta">Version 1.0 · Free · Rootless</p>
+        </div>
+        <span class="badge live"><span class="l-en">Available now</span><span class="l-ar">متاحة الآن</span></span>
+      </div>
+      <p class="desc l-en">Files your apps into the folders you already use. It suggests where each app belongs, you confirm the plan, and every move is verified — your current layout is backed up before anything changes.</p>
+      <p class="desc l-ar">بيرتّب تطبيقاتك في الفولدرات اللي بتستخدمها أصلًا. بيقترح مكان كل تطبيق، وانت تأكّد الخطة، وكل نقلة بتتأكّد — وترتيبك الحالي بيتحفظ له نسخة قبل أي تغيير.</p>
+      <ul class="feats">
+        <li class="l-en">Smart folder suggestions from store category and keywords, aimed at your real folders</li>
+        <li class="l-ar">اقتراحات ذكية للفولدرات من تصنيف المتجر والكلمات، موجّهة لفولدراتك الحقيقية</li>
+        <li class="l-en">Review the full plan first — queue apps for deletion only with a final confirmation</li>
+        <li class="l-ar">راجع الخطة كاملة الأول — وحذف أي تطبيق بيحتاج تأكيد أخير باسمه</li>
+        <li class="l-en">Undo restores your previous layout from the automatic backup</li>
+        <li class="l-ar">التراجع بيرجّع ترتيبك السابق من النسخة الاحتياطية التلقائية</li>
+        <li class="l-en">Learns from your corrections, in English and Arabic</li>
+        <li class="l-ar">بيتعلّم من تصحيحاتك، وبالعربي والإنجليزي</li>
+      </ul>
+      <div class="btn-row">
+        <a class="btn gold sm" href="sileo://source/https://sherifa7med.github.io/samurai/">
+          <span class="l-en">Install via Sileo</span><span class="l-ar">ثبّت من Sileo</span>
+        </a>
+        <a class="btn ghost sm" href="https://sherifa7med.github.io/samurai/depictions/com.muse.appfilter.json">
+          <span class="l-en">Full description &amp; features</span><span class="l-ar">الوصف الكامل والمميزات</span>
+        </a>
+      </div>
+    </div>
+    <img class="card-shot" src="assets/organizer-shot1.png" alt="App Organizer running on a real device">
+  </article>
+
+  <!-- Samurai Reborn -->
+  <article class="panel card">
+    <div class="card-main">
+      <div class="card-head">
+        <img src="assets/samurai-reborn-icon.png" alt="Samurai Reborn icon">
+        <div>
+          <h3>Samurai Reborn</h3>
+          <p class="meta"><span class="l-en">In development · iOS 16</span><span class="l-ar">قيد التطوير · iOS 16</span></p>
+        </div>
+        <span class="badge soon"><span class="l-en">Coming soon</span><span class="l-ar">قريبًا</span></span>
+      </div>
+      <p class="desc l-en">A safety net for your whole jailbreak. Reborn backs up your packages, sources, tweak preferences, RootHide and Choicy settings into one dated bundle — so a fresh jailbreak never means starting from zero.</p>
+      <p class="desc l-ar">شبكة أمان لجيلبريكك كله. Reborn بيحفظ الباكدجات والسورسات وإعدادات التويكات وإعدادات RootHide وChoicy في نسخة واحدة مؤرّخة — عشان الجيلبريك الجديد ميبقاش بداية من الصفر.</p>
+      <ul class="feats">
+        <li class="l-en">Full backup with a per-category on/off switch — take only what you want</li>
+        <li class="l-ar">نسخة احتياطية كاملة بمفتاح تشغيل لكل قسم — خد اللي انت عاوزه بس</li>
+        <li class="l-en">Reset Settings for any tweak: a snapshot is saved first, so a reset is never a one-way door</li>
+        <li class="l-ar">Reset Settings لأي تويك: لقطة بتتحفظ الأول، فالريسيت عمره ما بيكون طريق باتجاه واحد</li>
+        <li class="l-en">Restore a bundle onto a fresh setup, with a safety snapshot taken before it starts</li>
+        <li class="l-ar">استرجاع النسخة على إعداد جديد، مع لقطة أمان قبل ما يبدأ</li>
+      </ul>
+      <p class="soon-note">
+        <span class="l-en">Not released yet — currently being tested on a real iPhone X. Follow progress and release news on</span>
+        <span class="l-ar">لسه متنشرتش — بتتجرّب حاليًا على iPhone X حقيقي. تابع التقدم وأخبار النشر على</span>
+        <a href="https://t.me/SherifA7med" target="_blank" rel="noopener">Telegram</a>
+      </p>
+    </div>
+  </article>
+
+  <!-- ================= SUPPORT ================= -->
+  <h2 class="section">
+    <span class="l-en">Support</span><span class="l-ar">الدعم</span>
+  </h2>
+  <section class="panel support">
+    <h2 class="l-en">Talk to the developer</h2>
+    <h2 class="l-ar">كلّم المطوّر</h2>
+    <p class="l-en">Hit a bug, have a question, or an idea for a tool? Message me directly — feedback from real devices is what makes these tools better.</p>
+    <p class="l-ar">قابلت مشكلة، عندك سؤال، أو فكرة لأداة؟ كلّمني مباشرة — ملاحظات الأجهزة الحقيقية هي اللي بتخلي الأدوات دي أحسن.</p>
+    <div class="btn-row">
+      <a class="btn tg" href="https://t.me/SherifA7med" target="_blank" rel="noopener">Telegram · @SherifA7med</a>
+      <a class="btn ghost" href="mailto:sherif.samuraii@gmail.com">
+        <span class="l-en">Email · sherif.samuraii@gmail.com</span><span class="l-ar">البريد · <span dir="ltr">sherif.samuraii@gmail.com</span></span>
+      </a>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="credit">Built by <b>Sherif Samurai</b> · <span dir="rtl">صُنع بواسطة Sherif Samurai</span></div>
+  <div>Samurai source · rootless (iphoneos-arm64e) · Dopamine / RootHide</div>
+</footer>
+
+<script>
+  function setLang(lang, save) {
+    document.documentElement.setAttribute('data-lang', lang);
+    document.documentElement.setAttribute('lang', lang === 'ar' ? 'ar' : 'en');
+    document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+    document.getElementById('btn-en').classList.toggle('on', lang === 'en');
+    document.getElementById('btn-ar').classList.toggle('on', lang === 'ar');
+    if (save !== false) { try { localStorage.setItem('samurai-lang', lang); } catch (e) {} }
+  }
+  function copyUrl() {
+    var url = document.getElementById('repo-url').textContent.trim();
+    var btn = document.getElementById('copy-btn');
+    function done() {
+      btn.classList.add('done');
+      btn.innerHTML = document.documentElement.getAttribute('data-lang') === 'ar' ? 'اتنسخ ✓' : 'Copied ✓';
+      setTimeout(function () {
+        btn.classList.remove('done');
+        btn.innerHTML = '<span class="l-en">Copy</span><span class="l-ar">نسخ</span>';
+      }, 1600);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done, function () { fallback(); });
+    } else { fallback(); }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = url; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta); done();
+    }
+  }
+  (function initLang() {
+    var lang = null;
+    try { lang = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+    if (lang !== 'ar' && lang !== 'en') {
+      try { lang = localStorage.getItem('samurai-lang'); } catch (e) {}
+    }
+    if (lang !== 'ar' && lang !== 'en') {
+      lang = (navigator.language || 'en').toLowerCase().indexOf('ar') === 0 ? 'ar' : 'en';
+    }
+    setLang(lang, false);
+  })();
+</script>
 </body>
 </html>
