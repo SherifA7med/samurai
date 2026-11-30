@@ -159,6 +159,11 @@
     width: 168px; flex: none; border-radius: 14px; border: 1px solid var(--line);
     box-shadow: 0 10px 26px rgba(0,0,0,.4);
   }
+  .card-video {
+    display: block; width: min(320px, 100%); margin: 0 auto 18px;
+    border-radius: 14px; border: 1px solid var(--line); background: #000;
+    box-shadow: 0 10px 26px rgba(0,0,0,.4);
+  }
   .soon-note { margin: 0; color: var(--faint); font-size: 13.5px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .soon-note a { color: var(--gold); font-weight: 600; text-decoration: none; }
   .soon-note a:hover { text-decoration: underline; }
@@ -280,6 +285,7 @@
         <li class="l-en">Learns from your corrections, in English and Arabic</li>
         <li class="l-ar">بيتعلّم من تصحيحاتك، وبالعربي والإنجليزي</li>
       </ul>
+      <video class="card-video" controls preload="metadata" playsinline src="assets/AppOrganizerDemo.mp4"></video>
       <div class="btn-row">
         <a class="btn gold sm" href="sileo://source/https://sherifa7med.github.io/samurai/">
           <span class="l-en">Install via Sileo</span><span class="l-ar">ثبّت من Sileo</span>
