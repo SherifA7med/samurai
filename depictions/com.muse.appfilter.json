@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "App Filter"
+          "title": "App Organizer"
         },
         {
           "class": "DepictionSubheaderView",
@@ -25,12 +25,12 @@
             {
               "url": "https://sherifa7med.github.io/samurai/depictions/shots/shot1.png",
               "fullSizeURL": "https://sherifa7med.github.io/samurai/depictions/shots/shot1.png",
-              "accessibilityText": "App Filter in Arabic — review queue"
+              "accessibilityText": "App Organizer in Arabic — review queue"
             },
             {
               "url": "https://sherifa7med.github.io/samurai/depictions/shots/shot2.png",
               "fullSizeURL": "https://sherifa7med.github.io/samurai/depictions/shots/shot2.png",
-              "accessibilityText": "App Filter in English — review queue"
+              "accessibilityText": "App Organizer in English — review queue"
             },
             {
               "url": "https://sherifa7med.github.io/samurai/depictions/shots/shot3.png",
@@ -56,14 +56,14 @@
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "App Filter organizes your home screen into the folders you already use.\n\nIt suggests a folder for every app, based on its store genre and keywords. You confirm or change each suggestion. Nothing moves on its own.\n\n## How it works\n\n- **Review** — go through the suggestions and confirm or change them.\n- **Plan** — confirmed apps go into a queue. Review the whole plan, remove anything, add more.\n- **Execute** — your home-screen layout is backed up first, then the included FilterBridge moves the apps in SpringBoard and verifies every move.\n- **Results** — moved, deleted and failed counts are shown separately. If a move fails, you see the app and the reason, and can retry only the failed ones.\n- **Delete** — queue an app for removal. It asks for confirmation, goes into the plan, and you confirm once more before anything is deleted. Apps that iOS protects can't be removed — they simply fail, with the reason shown.\n- **Undo** — restore your previous home-screen layout after a move (it appears after a respring). It restores icon placement only, not deleted apps.\n- **Learns from you** — your corrections are saved and improve future suggestions.\n- **Tap to open** — tap any row to launch the app.\n- **Folder filter** — show only the apps headed to one folder.\n- **Only real apps** — if it has no home-screen icon, it isn't listed.\n- **Arabic + English** — the full interface in both languages.\n- The list refreshes automatically after every run. Moves and deletes need no respring.\n\nSupports rootless jailbreaks, including Dopamine with RootHide.\n\n**First release.** Feedback is welcome."
+          "markdown": "App Organizer organizes your home screen into the folders you already use.\n\nIt suggests a folder for every app, based on its store genre and keywords. You confirm or change each suggestion. Nothing moves on its own.\n\n## How it works\n\n- **Review** — go through the suggestions and confirm or change them.\n- **Plan** — confirmed apps go into a queue. Review the whole plan, remove anything, add more.\n- **Execute** — your home-screen layout is backed up first, then the included FilterBridge moves the apps in SpringBoard and verifies every move.\n- **Results** — moved, deleted and failed counts are shown separately. If a move fails, you see the app and the reason, and can retry only the failed ones.\n- **Delete** — queue an app for removal. It asks for confirmation, goes into the plan, and you confirm once more before anything is deleted. Apps that iOS protects can't be removed — they simply fail, with the reason shown.\n- **Undo** — restore your previous home-screen layout after a move (it appears after a respring). It restores icon placement only, not deleted apps.\n- **Learns from you** — your corrections are saved and improve future suggestions.\n- **Tap to open** — tap any row to launch the app.\n- **Folder filter** — show only the apps headed to one folder.\n- **Only real apps** — if it has no home-screen icon, it isn't listed.\n- **Arabic + English** — the full interface in both languages.\n- The list refreshes automatically after every run. Moves and deletes need no respring.\n\nSupports rootless jailbreaks, including Dopamine with RootHide.\n\n**First release.** Feedback is welcome."
         },
         {
           "class": "DepictionSeparatorView"
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "## بالعربي\n\nفلتر التطبيقات بيرتب الهوم بتاعك في الفولدرات اللي بتستخدمها أصلًا.\n\nبيقترح فولدر لكل تطبيق حسب تصنيفه في المتجر وكلماته المفتاحية. إنت اللي تأكد أو تغير كل اقتراح، ومفيش حاجة بتتنقل لوحدها.\n\n## طريقة الشغل\n\n- **المراجعة** — تعدي على الاقتراحات وتأكدها أو تغيرها.\n- **الخطة** — التطبيقات المؤكدة بتدخل طابور. تراجع الخطة كلها، وتشيل أو تزود اللي تحبه.\n- **التنفيذ** — بياخد نسخة احتياطية من ترتيب الهوم الأول، وبعدين FilterBridge المرفق بيحرك التطبيقات جوه SpringBoard ويتحقق من كل نقلة.\n- **النتيجة** — عدد المنقول والممسوح والفاشل بيظهروا منفصلين. ولو نقلة فشلت بتشوف التطبيق والسبب، وتعيد الفاشل بس.\n- **المسح** — تحط تطبيق في طابور المسح. بيطلب تأكيد، وبعدين يدخل الخطة، وتأكد مرة تانية قبل ما أي حاجة تتمسح. التطبيقات اللي iOS بيحميها مبتتمسحش — بتفشل، وسبب الفشل بيظهر.\n- **التراجع** — ترجّع ترتيب الهوم القديم بعد النقل (بيظهر بعد Respring). بيرجّع مكان الأيقونات بس، مش التطبيقات الممسوحة.\n- **بيتعلم منك** — تصحيحاتك بتتحفظ وبتحسّن الاقتراحات الجاية.\n- **فتح التطبيق** — دوس على أي صف عشان تفتحه.\n- **فلتر الفولدرات** — اعرض بس التطبيقات اللي رايحة فولدر معين.\n- **تطبيقات حقيقية بس** — اللي ملوش أيقونة على الهوم مش بيظهر.\n- **عربي وإنجليزي** — الواجهة كلها باللغتين.\n- القائمة بتتحدث تلقائيًا بعد كل تنفيذ. النقل والمسح مش محتاجين Respring.\n\nبيدعم الجيلبريك rootless، وبيشمل Dopamine مع RootHide.\n\n**أول إصدار**، وأي ملاحظات مرحب بيها."
+          "markdown": "## بالعربي\n\nمنظم التطبيقات بيرتب الهوم بتاعك في الفولدرات اللي بتستخدمها أصلًا.\n\nبيقترح فولدر لكل تطبيق حسب تصنيفه في المتجر وكلماته المفتاحية. إنت اللي تأكد أو تغير كل اقتراح، ومفيش حاجة بتتنقل لوحدها.\n\n## طريقة الشغل\n\n- **المراجعة** — تعدي على الاقتراحات وتأكدها أو تغيرها.\n- **الخطة** — التطبيقات المؤكدة بتدخل طابور. تراجع الخطة كلها، وتشيل أو تزود اللي تحبه.\n- **التنفيذ** — بياخد نسخة احتياطية من ترتيب الهوم الأول، وبعدين FilterBridge المرفق بيحرك التطبيقات جوه SpringBoard ويتحقق من كل نقلة.\n- **النتيجة** — عدد المنقول والممسوح والفاشل بيظهروا منفصلين. ولو نقلة فشلت بتشوف التطبيق والسبب، وتعيد الفاشل بس.\n- **المسح** — تحط تطبيق في طابور المسح. بيطلب تأكيد، وبعدين يدخل الخطة، وتأكد مرة تانية قبل ما أي حاجة تتمسح. التطبيقات اللي iOS بيحميها مبتتمسحش — بتفشل، وسبب الفشل بيظهر.\n- **التراجع** — ترجّع ترتيب الهوم القديم بعد النقل (بيظهر بعد Respring). بيرجّع مكان الأيقونات بس، مش التطبيقات الممسوحة.\n- **بيتعلم منك** — تصحيحاتك بتتحفظ وبتحسّن الاقتراحات الجاية.\n- **فتح التطبيق** — دوس على أي صف عشان تفتحه.\n- **فلتر الفولدرات** — اعرض بس التطبيقات اللي رايحة فولدر معين.\n- **تطبيقات حقيقية بس** — اللي ملوش أيقونة على الهوم مش بيظهر.\n- **عربي وإنجليزي** — الواجهة كلها باللغتين.\n- القائمة بتتحدث تلقائيًا بعد كل تنفيذ. النقل والمسح مش محتاجين Respring.\n\nبيدعم الجيلبريك rootless، وبيشمل Dopamine مع RootHide.\n\n**أول إصدار**، وأي ملاحظات مرحب بيها."
         },
         {
           "class": "DepictionSeparatorView"
@@ -71,7 +71,7 @@
         {
           "class": "DepictionLabelView",
           "fontSize": 13,
-          "text": "Version 1.0 · rootless · iphoneos-arm64e · App + FilterBridge in one package",
+          "text": "Version 1.0.8 · rootless · iphoneos-arm64e · App + FilterBridge in one package",
           "textColor": "#9FB3B8"
         }
       ]
@@ -82,7 +82,7 @@
       "views": [
         {
           "class": "DepictionMarkdownView",
-          "markdown": "## 1.0 — first release\n\n- **Delete through the plan** — long-press adds an app to the plan as a delete; before anything runs, a final confirmation names every app that will be deleted.\n- **Retry for failures** — a failed run offers a one-tap retry of just the entries that failed.\n- **Undo the last run** — put your home-screen layout back exactly as it was, from the backup taken before the run.\n- **Learns from your corrections** — change a suggestion once and App Filter remembers your pick for next time.\n- **Tap to open** — tap any row to launch the app.\n- **Sherif Samurai** — the author’s credit line sits at the bottom of the list.\n- Suggestions from store genre + keywords, an editable plan with a review sheet, a layout backup before executing, and verified moves — all in from day one."
+          "markdown": "## 1.0.8 — final update\n\n- **A new name** — App Filter is now App Organizer. Same package, same repo.\n- **Smoother sheets** — cards slide straight down when dismissed; the hop on cancel is gone.\n- **Restore, faster** — Undo opens your latest restore point directly, with older points one tap away.\n\n## 1.0 — first release\n\n- **Delete through the plan** — long-press adds an app to the plan as a delete; before anything runs, a final confirmation names every app that will be deleted.\n- **Retry for failures** — a failed run offers a one-tap retry of just the entries that failed.\n- **Undo the last run** — put your home-screen layout back exactly as it was, from the backup taken before the run.\n- **Learns from your corrections** — change a suggestion once and App Organizer remembers your pick for next time.\n- **Tap to open** — tap any row to launch the app.\n- **Sherif Samurai** — the author’s credit line sits at the bottom of the list.\n- Suggestions from store genre + keywords, an editable plan with a review sheet, a layout backup before executing, and verified moves — all in from day one."
         },
         {
           "class": "DepictionLabelView",

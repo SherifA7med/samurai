@@ -1,30 +1,30 @@
 Package: com.muse.appfilter
-Name: App Filter
-Version: 1.0
+Name: App Organizer
+Version: 1.0.8
 Architecture: iphoneos-arm64e
-Maintainer: Sherif
-Author: Sherif
+Maintainer: Samurai
+Author: Samurai
 Section: Applications
 Depends: mobilesubstrate
 Conflicts: com.muse.filterbridge
 Replaces: com.muse.filterbridge
-Installed-Size: 608
+Installed-Size: 732
 Description: Sort your apps into the folders you already use.
- App Filter reads your real home-screen folders, suggests where each
+ App Organizer reads your real home-screen folders, suggests where each
  unfiled app belongs, and lets you confirm or change every suggestion
  into a plan. On Execute, the included FilterBridge companion carries
  the plan out inside SpringBoard — after backing up your layout.
  App and bridge ship in this one package; nothing else is needed.
  .
- فلتر التطبيقات: بيقرا فولدرات شاشتك الحقيقية وبيقترح كل أب تروح
+ منظم التطبيقات: بيقرا فولدرات شاشتك الحقيقية وبيقترح كل أب تروح
  فين، وانت تأكد أو تعدل في خطة. ولما تدوس «نفّذ»، رفيقه FilterBridge
  اللي جاي معاه في نفس الباكدج بينفذ الخطة جوه SpringBoard بعد نسخة
  احتياطية من ترتيب شاشتك.
-Filename: debs/com.muse.appfilter_1.0_iphoneos-arm64e.deb
-Size: 187648
-MD5sum: 8226038f19de0cc480d390ed7776db78
-SHA1: 446b56e3fdd6e86cf6e20177ee0b8d2ceced8564
-SHA256: 963037812c2882b9f8ebc1cfd5d0b74e8d335faccb907263686f14a297bfca53
+Filename: debs/com.muse.appfilter_1.0.8_iphoneos-arm64e.deb
+Size: 223930
+MD5sum: f5a0d50c56eb3f0e952fee9039a13178
+SHA1: e9b77c3133c1448a72a24998a917c1757418cdf2
+SHA256: 1f4a094b156545954e2a15c7904e1bd1a1595162d45ba5e4bc58d9c054c3b99f
 Depiction: https://sherifa7med.github.io/samurai/depictions/com.muse.appfilter.json
 SileoDepiction: https://sherifa7med.github.io/samurai/depictions/com.muse.appfilter.json
 Icon: https://sherifa7med.github.io/samurai/appfilter-icon.png
