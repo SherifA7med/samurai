@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1316">
+<title>App Organizer — Full description &amp; features · Samurai</title>
+<meta name="description" content="App Organizer: file your apps into the folders you already use — suggestions you confirm, a plan you control, moves that are verified. Full description, features and screenshots.">
+<link rel="icon" href="../assets/app-organizer-icon.png">
+<link rel="apple-touch-icon" href="../assets/app-organizer-icon.png">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0B1316;
+    --panel: #141F23;
+    --panel-2: #18262B;
+    --line: #2A3B3F;
+    --gold: #E3A72F;
+    --gold-hi: #EFBA45;
+    --gold-lo: #C98F1B;
+    --ink: #E8EDEF;
+    --muted: #9FB3B8;
+    --faint: #63787D;
+    --radius: 20px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(720px 420px at 50% -120px, rgba(227,167,47,.14), rgba(227,167,47,0) 62%),
+      radial-gradient(900px 600px at 85% 110%, rgba(38,84,94,.20), rgba(38,84,94,0) 60%),
+      var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.55;
+  }
+  /* ---------- language switching ---------- */
+  [data-lang="en"] .l-ar, [data-lang="ar"] .l-en { display: none !important; }
+
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 18px 8px; }
+
+  /* ---------- top bar ---------- */
+  .topbar {
+    position: sticky; top: 0; z-index: 10;
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    background: rgba(11,19,22,.82);
+    border-bottom: 1px solid rgba(42,59,63,.7);
+  }
+  .topbar-in {
+    max-width: 880px; margin: 0 auto; padding: 10px 18px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .topbar a.home { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+  .topbar img { width: 30px; height: 30px; border-radius: 8px; border: 1px solid rgba(227,167,47,.45); }
+  .topbar .name { font-weight: 700; letter-spacing: .4px; font-size: 16px; }
+  .topbar .spacer { flex: 1; }
+  .lang-toggle {
+    display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden;
+    background: #10191C;
+  }
+  .lang-toggle button {
+    appearance: none; border: 0; background: transparent; color: var(--muted);
+    font: inherit; font-size: 13px; font-weight: 600; padding: 6px 14px; cursor: pointer;
+  }
+  .lang-toggle button.on { background: var(--gold); color: #171106; }
+
+  /* ---------- generic panel / buttons ---------- */
+  .panel {
+    background: linear-gradient(180deg, var(--panel-2), var(--panel));
+    border: 1px solid var(--line); border-radius: var(--radius);
+    box-shadow: 0 14px 34px rgba(0,0,0,.35);
+  }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 13px 24px; border-radius: 13px; font-size: 15px; font-weight: 700;
+    text-decoration: none; border: 1px solid transparent; cursor: pointer;
+    transition: transform .06s ease, filter .15s ease;
+  }
+  .btn:active { transform: scale(.985); }
+  .btn.gold { background: linear-gradient(180deg, var(--gold-hi), var(--gold-lo)); color: #171106; box-shadow: 0 8px 22px rgba(227,167,47,.25); }
+  .btn.gold:hover { filter: brightness(1.06); }
+  .btn.ghost { background: transparent; color: var(--gold); border-color: rgba(227,167,47,.55); }
+  .btn.ghost:hover { background: rgba(227,167,47,.08); }
+  .btn.sm { padding: 10px 18px; font-size: 14px; border-radius: 11px; }
+  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn.tg { background: linear-gradient(180deg, #37AEE2, #1E8CC0); color: #fff; box-shadow: 0 8px 22px rgba(46,160,220,.25); }
+
+  h2.section {
+    margin: 38px 0 14px; font-size: 13px; letter-spacing: 2.2px; text-transform: uppercase;
+    color: var(--gold); display: flex; align-items: center; gap: 12px;
+  }
+  h2.section::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(227,167,47,.4), rgba(227,167,47,0)); }
+
+  /* ---------- app header ---------- */
+  .app-head { margin-top: 30px; padding: 22px; }
+  .app-head .row { display: flex; gap: 14px; align-items: center; margin-bottom: 12px; }
+  .app-head img {
+    width: 60px; height: 60px; border-radius: 15px; flex: none;
+    border: 1px solid rgba(227,167,47,.35); background: #101013;
+  }
+  .app-head h1 { margin: 0; font-size: 22px; line-height: 1.25; }
+  .app-head .meta { margin: 2px 0 0; color: var(--gold); font-size: 12.5px; font-weight: 600; }
+  .badge {
+    margin-inline-start: auto; flex: none; font-size: 11.5px; font-weight: 700; letter-spacing: .3px;
+    padding: 5px 11px; border-radius: 999px; white-space: nowrap;
+  }
+  .badge.live { color: #0F1A0C; background: linear-gradient(180deg, #A8D95A, #7FB52F); }
+  .subtitle { margin: 0 0 18px; font-size: 16.5px; }
+  .version-line { margin: 16px 0 0; color: var(--muted); font-size: 13px; }
+
+  /* ---------- screenshots gallery ---------- */
+  .gallery {
+    display: flex; gap: 14px; overflow-x: auto; padding: 4px 2px 14px;
+    scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+  }
+  .gallery figure { margin: 0; flex: none; width: 185px; scroll-snap-align: start; }
+  .gallery img {
+    width: 185px; height: 400px; object-fit: cover; display: block;
+    border-radius: 14px; border: 1px solid var(--line);
+    box-shadow: 0 10px 26px rgba(0,0,0,.4); background: #000;
+  }
+  .gallery figcaption { margin-top: 8px; font-size: 12px; color: var(--muted); text-align: center; line-height: 1.45; }
+
+  /* ---------- prose ---------- */
+  .prose { padding: 22px; margin-bottom: 18px; font-size: 15px; }
+  .prose h3 { margin: 22px 0 8px; font-size: 17px; color: var(--ink); }
+  .prose h3:first-child { margin-top: 0; }
+  .prose p { margin: 0 0 12px; }
+  .prose ul { margin: 0 0 14px; padding-inline-start: 19px; line-height: 1.7; }
+  .prose li::marker { color: var(--gold); }
+  .prose b { color: var(--ink); }
+  .prose a { color: var(--gold); font-weight: 600; text-decoration: none; }
+  .prose a:hover { text-decoration: underline; }
+  .back-row { margin: 26px 0 4px; }
+
+  footer {
+    text-align: center; color: var(--faint); font-size: 12.5px;
+    padding: 30px 18px 40px; line-height: 1.8;
+  }
+  footer .credit { color: var(--muted); font-weight: 600; }
+  footer .credit b { color: var(--gold); }
+
+  @media (max-width: 620px) {
+    .app-head, .prose { padding: 19px; }
+    .btn { width: 100%; }
+    .btn-row { flex-direction: column; }
+    .app-head .btn { width: auto; }
+    .app-head .btn-row { flex-direction: row; }
+  }
+  @media (max-width: 620px) {
+    .app-head .btn-row { flex-direction: column; }
+    .app-head .btn { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="home" href="../index.html">
+      <img src="../assets/samurai-helmet.png" alt="Samurai logo">
+      <span class="name">Samurai</span>
+    </a>
+    <span class="spacer"></span>
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <button type="button" id="btn-en" class="on" onclick="setLang('en')">EN</button>
+      <button type="button" id="btn-ar" onclick="setLang('ar')">عربي</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- ================= APP HEADER ================= -->
+  <section class="panel app-head">
+    <div class="row">
+      <img src="../assets/app-organizer-icon.png" alt="App Organizer icon">
+      <div>
+        <h1>App Organizer</h1>
+        <p class="meta">Version 1.0 · Free · Rootless</p>
+      </div>
+      <span class="badge live"><span class="l-en">Available now</span><span class="l-ar">متاحة الآن</span></span>
+    </div>
+    <p class="subtitle l-en">File your apps into the folders you already use — suggestions you confirm, a plan you control, moves that are verified.</p>
+    <p class="subtitle l-ar">فرّز تطبيقاتك في فولدراتك اللي بتستخدمها أصلًا — اقتراحات انت تأكدها، وخطة انت تتحكم فيها، ونقل بيتم التحقق منه.</p>
+    <div class="btn-row">
+      <a class="btn gold sm" href="sileo://source/https://sherifa7med.github.io/samurai/">
+        <span class="l-en">Install via Sileo</span><span class="l-ar">ثبّت من Sileo</span>
+      </a>
+      <a class="btn ghost sm" href="../index.html">
+        <span class="l-en">Back to the source page</span><span class="l-ar">ارجع لصفحة السورس</span>
+      </a>
+    </div>
+    <p class="version-line">Version 1.0.8 · rootless · iphoneos-arm64e · App + FilterBridge in one package</p>
+  </section>
+
+  <!-- ================= SCREENSHOTS ================= -->
+  <h2 class="section"><span class="l-en">Screenshots</span><span class="l-ar">لقطات الشاشة</span></h2>
+  <div class="gallery">
+    <figure>
+      <img src="shots/shot1.png" alt="App Organizer in Arabic — review queue">
+      <figcaption>App Organizer in Arabic — review queue</figcaption>
+    </figure>
+    <figure>
+      <img src="shots/shot2.png" alt="App Organizer in English — review queue">
+      <figcaption>App Organizer in English — review queue</figcaption>
+    </figure>
+    <figure>
+      <img src="shots/shot3.png" alt="Review before it runs — the Execute sheet">
+      <figcaption>Review before it runs — the Execute sheet</figcaption>
+    </figure>
+    <figure>
+      <img src="shots/shot4.png" alt="Execute sheet in Arabic — one-line rows with a Delete entry">
+      <figcaption>Execute sheet in Arabic — one-line rows with a Delete entry</figcaption>
+    </figure>
+    <figure>
+      <img src="shots/shot5.png" alt="Execution result — counts only, nothing extra">
+      <figcaption>Execution result — counts only, nothing extra</figcaption>
+    </figure>
+    <figure>
+      <img src="shots/shot6.png" alt="Execution result in Arabic">
+      <figcaption>Execution result in Arabic</figcaption>
+    </figure>
+  </div>
+
+  <!-- ================= DESCRIPTION (EN) ================= -->
+  <div class="l-en">
+    <section class="panel prose">
+      <p>App Organizer organizes your home screen into the folders you already use.</p>
+      <p>It suggests a folder for every app, based on its store genre and keywords. You confirm or change each suggestion. Nothing moves on its own.</p>
+      <h3>How it works</h3>
+      <ul>
+        <li><b>Review</b> — go through the suggestions and confirm or change them.</li>
+        <li><b>Plan</b> — confirmed apps go into a queue. Review the whole plan, remove anything, add more.</li>
+        <li><b>Execute</b> — your home-screen layout is backed up first, then the included FilterBridge moves the apps in SpringBoard and verifies every move.</li>
+        <li><b>Results</b> — moved, deleted and failed counts are shown separately. If a move fails, you see the app and the reason, and can retry only the failed ones.</li>
+        <li><b>Delete</b> — queue an app for removal. It asks for confirmation, goes into the plan, and you confirm once more before anything is deleted. Apps that iOS protects can't be removed — they simply fail, with the reason shown.</li>
+        <li><b>Undo</b> — restore your previous home-screen layout after a move (it appears after a respring). It restores icon placement only, not deleted apps.</li>
+        <li><b>Learns from you</b> — your corrections are saved and improve future suggestions.</li>
+        <li><b>Tap to open</b> — tap any row to launch the app.</li>
+        <li><b>Folder filter</b> — show only the apps headed to one folder.</li>
+        <li><b>Only real apps</b> — if it has no home-screen icon, it isn't listed.</li>
+        <li><b>Arabic + English</b> — the full interface in both languages.</li>
+        <li>The list refreshes automatically after every run. Moves and deletes need no respring.</li>
+      </ul>
+      <p>Supports rootless jailbreaks, including Dopamine with RootHide.</p>
+      <p><b>First release.</b> Feedback is welcome.</p>
+      <h3>Support / Contact</h3>
+      <p>Questions or feedback? Message me on Telegram: <a href="https://t.me/SherifA7med" target="_blank" rel="noopener">@SherifA7med</a></p>
+      <p>Email: <a href="mailto:sherif.samuraii@gmail.com">sherif.samuraii@gmail.com</a></p>
+    </section>
+
+    <section class="panel prose">
+      <h3>Changelog</h3>
+      <p><b>1.0.8 — final update</b></p>
+      <ul>
+        <li><b>A new name</b> — App Filter is now App Organizer. Same package, same repo.</li>
+        <li><b>Smoother sheets</b> — cards slide straight down when dismissed; the hop on cancel is gone.</li>
+        <li><b>Restore, faster</b> — Undo opens your latest restore point directly, with older points one tap away.</li>
+      </ul>
+      <p><b>1.0 — first release</b></p>
+      <ul>
+        <li><b>Delete through the plan</b> — long-press adds an app to the plan as a delete; before anything runs, a final confirmation names every app that will be deleted.</li>
+        <li><b>Retry for failures</b> — a failed run offers a one-tap retry of just the entries that failed.</li>
+        <li><b>Undo the last run</b> — put your home-screen layout back exactly as it was, from the backup taken before the run.</li>
+        <li><b>Learns from your corrections</b> — change a suggestion once and App Organizer remembers your pick for next time.</li>
+        <li><b>Tap to open</b> — tap any row to launch the app.</li>
+        <li><b>Sherif Samurai</b> — the author's credit line sits at the bottom of the list.</li>
+        <li>Suggestions from store genre + keywords, an editable plan with a review sheet, a layout backup before executing, and verified moves — all in from day one.</li>
+      </ul>
+      <p style="color:var(--muted); font-size:13px;">29 November 2026</p>
+    </section>
+  </div>
+
+  <!-- ================= DESCRIPTION (AR) ================= -->
+  <div class="l-ar">
+    <section class="panel prose">
+      <p>منظم التطبيقات بيرتب الهوم بتاعك في الفولدرات اللي بتستخدمها أصلًا.</p>
+      <p>بيقترح فولدر لكل تطبيق حسب تصنيفه في المتجر وكلماته المفتاحية. إنت اللي تأكد أو تغير كل اقتراح، ومفيش حاجة بتتنقل لوحدها.</p>
+      <h3>طريقة الشغل</h3>
+      <ul>
+        <li><b>المراجعة</b> — تعدي على الاقتراحات وتأكدها أو تغيرها.</li>
+        <li><b>الخطة</b> — التطبيقات المؤكدة بتدخل طابور. تراجع الخطة كلها، وتشيل أو تزود اللي تحبه.</li>
+        <li><b>التنفيذ</b> — بياخد نسخة احتياطية من ترتيب الهوم الأول، وبعدين FilterBridge المرفق بيحرك التطبيقات جوه SpringBoard ويتحقق من كل نقلة.</li>
+        <li><b>النتيجة</b> — عدد المنقول والممسوح والفاشل بيظهروا منفصلين. ولو نقلة فشلت بتشوف التطبيق والسبب، وتعيد الفاشل بس.</li>
+        <li><b>المسح</b> — تحط تطبيق في طابور المسح. بيطلب تأكيد، وبعدين يدخل الخطة، وتأكد مرة تانية قبل ما أي حاجة تتمسح. التطبيقات اللي iOS بيحميها مبتتمسحش — بتفشل، وسبب الفشل بيظهر.</li>
+        <li><b>التراجع</b> — ترجّع ترتيب الهوم القديم بعد النقل (بيظهر بعد Respring). بيرجّع مكان الأيقونات بس، مش التطبيقات الممسوحة.</li>
+        <li><b>بيتعلم منك</b> — تصحيحاتك بتتحفظ وبتحسّن الاقتراحات الجاية.</li>
+        <li><b>فتح التطبيق</b> — دوس على أي صف عشان تفتحه.</li>
+        <li><b>فلتر الفولدرات</b> — اعرض بس التطبيقات اللي رايحة فولدر معين.</li>
+        <li><b>تطبيقات حقيقية بس</b> — اللي ملوش أيقونة على الهوم مش بيظهر.</li>
+        <li><b>عربي وإنجليزي</b> — الواجهة كلها باللغتين.</li>
+        <li>القائمة بتتحدث تلقائيًا بعد كل تنفيذ. النقل والمسح مش محتاجين Respring.</li>
+      </ul>
+      <p>بيدعم الجيلبريك rootless، وبيشمل Dopamine مع RootHide.</p>
+      <p><b>أول إصدار</b>، وأي ملاحظات مرحب بيها.</p>
+      <h3>الدعم / التواصل</h3>
+      <p>عندك سؤال أو ملاحظة؟ كلمني على تيليجرام: <a href="https://t.me/SherifA7med" target="_blank" rel="noopener">@SherifA7med</a></p>
+      <p>البريد: <a href="mailto:sherif.samuraii@gmail.com"><span dir="ltr">sherif.samuraii@gmail.com</span></a></p>
+    </section>
+  </div>
+
+  <div class="back-row">
+    <a class="btn ghost sm" href="../index.html">
+      <span class="l-en">← Back to the source page</span><span class="l-ar">ارجع لصفحة السورس ←</span>
+    </a>
+  </div>
+
+</div>
+
+<footer>
+  <div class="credit">Built by <b>Sherif Samurai</b> · <span dir="rtl">صُنع بواسطة Sherif Samurai</span></div>
+  <div>Samurai source · rootless (iphoneos-arm64e) · Dopamine / RootHide</div>
+</footer>
+
+<script>
+  function setLang(lang, save) {
+    document.documentElement.setAttribute('data-lang', lang);
+    document.documentElement.setAttribute('lang', lang === 'ar' ? 'ar' : 'en');
+    document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+    document.getElementById('btn-en').classList.toggle('on', lang === 'en');
+    document.getElementById('btn-ar').classList.toggle('on', lang === 'ar');
+    if (save !== false) { try { localStorage.setItem('samurai-lang', lang); } catch (e) {} }
+  }
+  (function initLang() {
+    var lang = null;
+    try { lang = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+    if (lang !== 'ar' && lang !== 'en') {
+      try { lang = localStorage.getItem('samurai-lang'); } catch (e) {}
+    }
+    if (lang !== 'ar' && lang !== 'en') {
+      lang = (navigator.language || 'en').toLowerCase().indexOf('ar') === 0 ? 'ar' : 'en';
+    }
+    setLang(lang, false);
+  })();
+</script>
+</body>
+</html>
