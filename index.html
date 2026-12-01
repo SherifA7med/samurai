@@ -137,7 +137,7 @@
   .add .hint { margin: 14px auto 0; max-width: 520px; color: var(--faint); font-size: 13px; }
 
   /* ---------- package cards ---------- */
-  .card { padding: 22px; margin-bottom: 18px; display: flex; gap: 22px; align-items: flex-start; }
+  .card { padding: 22px; margin-bottom: 18px; display: flex; flex-wrap: wrap; gap: 22px; align-items: flex-start; }
   .card-main { flex: 1; min-width: 0; }
   .card-head { display: flex; gap: 14px; align-items: center; margin-bottom: 10px; }
   .card-head img {
@@ -160,6 +160,14 @@
     width: 168px; flex: none; border-radius: 14px; border: 1px solid var(--line);
     box-shadow: 0 10px 26px rgba(0,0,0,.4);
   }
+  .steps { flex-basis: 100%; display: flex; gap: 12px; margin-top: 16px; }
+  .steps figure { flex: 1; margin: 0; text-align: center; min-width: 0; }
+  .steps img {
+    width: 100%; display: block; border-radius: 12px; border: 1px solid var(--line);
+    box-shadow: 0 8px 20px rgba(0,0,0,.35);
+  }
+  .steps figcaption { margin-top: 7px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+  .steps figcaption b { color: var(--gold); }
   .card-video {
     display: block; width: min(320px, 100%); margin: 0 auto 18px;
     border-radius: 14px; border: 1px solid var(--line); background: #000;
@@ -361,6 +369,24 @@
       </p>
     </div>
     <img class="card-shot" src="assets/courier-shot.png" alt="Samurai Courier on device">
+    <div class="steps">
+      <figure>
+        <img src="assets/courier-step1-received.png" alt="A file request arrives in Samurai Courier">
+        <figcaption><span class="l-en"><b>1</b> — The request arrives, with its reason</span><span class="l-ar"><b>1</b> — الطلب يوصل، مكتوب سببه</span></figcaption>
+      </figure>
+      <figure>
+        <img src="assets/courier-step2-approve.png" alt="The approval screen in Samurai Courier">
+        <figcaption><span class="l-en"><b>2</b> — Nothing moves without your Approve</span><span class="l-ar"><b>2</b> — مفيش حاجة تتحرك من غير موافقتك</span></figcaption>
+      </figure>
+      <figure>
+        <img src="assets/courier-step3-approved.png" alt="The request approved, waiting for the bridge">
+        <figcaption><span class="l-en"><b>3</b> — Approved: the bridge fetches a copy</span><span class="l-ar"><b>3</b> — بعد الموافقة البريدج يجيب نسخة</span></figcaption>
+      </figure>
+      <figure>
+        <img src="assets/courier-step4-uploaded.png" alt="The fetched file uploaded to the Drive folder">
+        <figcaption><span class="l-en"><b>4</b> — One tap uploads it to the Drive folder</span><span class="l-ar"><b>4</b> — بدوسة واحدة بيترفع لفولدر الدرايف</span></figcaption>
+      </figure>
+    </div>
   </article>
 
   <!-- ================= SUPPORT ================= -->
